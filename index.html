@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b202a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="晚晚">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/wanwan-avatar.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>林晚晚 · 私人聊天</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="avatar-wrap"><img src="./assets/wanwan-avatar.png" alt="林晚晚头像"></div>
+      <div class="person">
+        <div class="name">林晚晚 <span class="verified">♥</span></div>
+        <div class="status" id="status">你的私人聊天 · 本地模式</div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="设置">⚙</button>
+    </header>
+
+    <main class="chat" id="chat">
+      <div class="date-pill">今天</div>
+      <div class="intro-note">这里是你和晚晚的私人空间。聊天记录保存在当前设备。</div>
+      <div id="messages"></div>
+      <div id="typing" class="typing hidden">晚晚正在想怎么回答…</div>
+    </main>
+
+    <section class="composer-wrap">
+      <div class="quick-row">
+        <button class="quick" data-text="今天有点累，想跟你聊聊。">有点累</button>
+        <button class="quick" data-text="跟我分享一下你今天的心情吧。">聊聊心情</button>
+        <button class="quick" data-text="你有没有想我？">想你了</button>
+      </div>
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="发消息给晚晚…" enterkeyhint="send"></textarea>
+        <button class="send" id="sendBtn" type="submit">发送</button>
+      </form>
+      <div class="privacy-line"><span class="lock">🔒</span> 对话在本机处理 · 不连接云端聊天 API</div>
+    </section>
+  </div>
+
+  <dialog id="settings">
+    <div class="dialog-head"><strong>晚晚的小设置</strong><button id="closeSettings" class="close">✕</button></div>
+    <label class="field-label" for="memory">晚晚应该记住的事</label>
+    <textarea id="memory" class="memory" placeholder="例如：我在新加坡工作；我做油轮租船；我喜欢自然、不刻意的聊天。"></textarea>
+    <p class="hint">这些内容保存在本机，并会作为聊天背景提供给晚晚。请勿填写密码或敏感信息。</p>
+    <div class="model-panel">
+      <div class="model-title">本地 AI 模型</div>
+      <div id="modelState" class="model-state">尚未加载。首次下载约数百 MB 至近 1 GB，建议使用 Wi‑Fi。</div>
+      <button id="loadModel" class="primary full">下载并启动本地 AI</button>
+      <div id="progress" class="progress-text"></div>
+    </div>
+    <div class="settings-actions">
+      <button id="saveMemory" class="primary">保存记忆</button>
+      <button id="clearChat" class="danger">清空聊天记录</button>
+    </div>
+    <p class="hint">模型和网页资源首次加载需要网络。之后是否能完全离线，取决于 Safari 是否保留模型缓存；iOS 可能清理网站数据。</p>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

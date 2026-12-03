@@ -1,0 +1,15 @@
+{
+  "name": "林晚晚 · 私人聊天",
+  "short_name": "晚晚",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf8fa",
+  "theme_color": "#30232f",
+  "icons": [
+    {
+      "src": "./wanwan-avatar.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
